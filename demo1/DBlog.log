@@ -1,6 +1,9 @@
-дек. 20, 2026 4:34:18 AM com.example.demo1.JDBCLogger log
+дек. 20, 2026 4:50:03 AM com.example.demo1.JDBCLogger log
+SEVERE: Не удалось добавить данные в БД: Ошибка БД
+дек. 20, 2026 4:51:23 AM com.example.demo1.JDBCLogger log
+INFO: Подключение к базе данных...
+дек. 20, 2026 4:51:23 AM com.example.demo1.JDBCLogger log
+INFO: Подключение к БД успешно
+дек. 20, 2026 4:51:39 AM com.example.demo1.JDBCLogger log
 INFO: Добавлены данные в БД: 
-0 | 2025-02-02 |  |  | Соответствует
-дек. 20, 2026 4:34:38 AM com.example.demo1.JDBCLogger log
-INFO: Добавлены данные в БД: 
-0 | 2026-02-02 |  |  | Недопустимо
+9 | 2026-02-04 |  |  | Допустимо
