@@ -198,20 +198,21 @@ public class AddDataWindow {
                 }
                 stat.executeUpdate();
                 q = "SELECT * FROM experiments ORDER BY id DESC LIMIT 1"; Statement st = conn.createStatement();
-                ResultSet rs = st.executeQuery(q);
+                ResultSet rs = st.executeQuery(q); int n = 0;
                 while (rs.next()){
-                if (data.reason() != null) {
-                    for (int i = 0; i < data.reason().size(); i++) {
-                        q = "INSERT INTO res_reasons(reason_num, result_id) values(?,?)";
-                        stat = conn.prepareStatement(q);
-                        stat.setInt(1, (Integer)data.reason().get(i));
-
-                        stat.setInt(2, rs.getInt("id"));
-                        stat.executeUpdate();
-                        conn.commit();
+                    if (data.reason() != null) {
+                        for (int i = 0; i < data.reason().size(); i++) {
+                            q = "INSERT INTO res_reasons(reason_num, result_id) values(?,?)";
+                            stat = conn.prepareStatement(q);
+                            stat.setInt(1, (Integer)data.reason().get(i));
+                            n = rs.getInt("id");
+                            stat.setInt(2, rs.getInt("id"));
+                            stat.executeUpdate();
+                            conn.commit();
+                        }
                     }
-                }}
-                JDBCLogger.log(Level.INFO,"Добавлены данные в БД: \n" + data.id() + " | " + data.date() +
+                }
+                JDBCLogger.log(Level.INFO,"Добавлены данные в БД: \n" + n + " | " + data.date() +
                         " | " + data.prompt() + " | " + data.res() + " | " + data.lev());
                 showAlert(Alert.AlertType.INFORMATION, "Success!", "Данные успешно сохранены");
             } catch (SQLException ex){
